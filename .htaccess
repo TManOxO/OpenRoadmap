@@ -1,0 +1,30 @@
+# 根目錄防護：不需要資料庫，但要把「資料」與「程式庫」擋在網址之外。
+
+# 不列目錄內容（有些主機禁止 Options，故加上模組判斷避免 500）
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+DirectoryIndex index.php
+
+# 純文字資料與說明檔一律不給外網讀取
+<FilesMatch "\.(jsonl|json|txt|md|log|bak|ini)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# 若主機支援，順手把 HTML 設為不快取（看板要即時）
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
