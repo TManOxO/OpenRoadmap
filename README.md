@@ -46,6 +46,8 @@
 
 ## 畫面
 
+<details>
+  <summary>點擊查看詳情</summary>
 **看板（深色）** —— 五欄、卡片顯示編號／優先級／一句說明／成員／範圍：
 
 ![看板](docs/screenshots/board.jpg)
@@ -69,6 +71,7 @@
 **手機** —— 五欄改成直向堆疊，不會出現橫向滑動：
 
 ![手機](docs/screenshots/mobile.jpg)
+</details>
 
 ---
 
@@ -130,7 +133,8 @@ php -S 127.0.0.1:8080
 ---
 
 ## 目錄結構
-
+<details>
+  <summary>點擊查看詳情</summary>
 ```text
 roadmap/
 ├── index.php            前台：路線圖看板 + 提出想法
@@ -163,11 +167,14 @@ roadmap/
     ├── rate.json        提出頻率
     └── login.json       登入失敗次數
 ```
+</details>
 
 ---
 
 ## 一張工單長什麼樣
-
+<details>
+  <summary>點擊查看詳情</summary>
+    
 `data/tickets/RD-24.json`：
 
 ```json
@@ -204,11 +211,14 @@ roadmap/
 - `type`：`feature` / `fix` / `docs` / `other`
 - 舊資料相容：`criteria` 是純字串時一律當「已完成」；`members` 是純字串時當「討論成員」
 - 要不要手改 JSON 都可以 —— 改完重新整理就是新的內容（壞一張不會拖垮整個看板）
+</details>
 
 ---
 
 ## 設定
-
+<details>
+  <summary>點擊查看詳情</summary>
+    
 全部集中在 `lib/config.php`：
 
 | 常數 | 預設 | 作用 |
@@ -231,6 +241,7 @@ roadmap/
 
 要加欄位或改欄名，改 `lib/tickets.php` 的 `ticket_statuses()` / `ticket_types()`，
 看板與下拉選單會跟著變。
+</details>
 
 ---
 
