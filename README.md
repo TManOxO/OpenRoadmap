@@ -48,6 +48,7 @@
 
 <details>
   <summary>點擊查看詳情</summary>
+  
 **看板（深色）** —— 五欄、卡片顯示編號／優先級／一句說明／成員／範圍：
 
 ![看板](docs/screenshots/board.jpg)
@@ -135,6 +136,7 @@ php -S 127.0.0.1:8080
 ## 目錄結構
 <details>
   <summary>點擊查看詳情</summary>
+  
 ```text
 roadmap/
 ├── index.php            前台：路線圖看板 + 提出想法
