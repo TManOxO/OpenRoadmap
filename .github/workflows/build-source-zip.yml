@@ -1,0 +1,59 @@
+name: Build Source ZIP
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '版本號（例：0.1 或 1.2.0，唔要加 v）'
+        required: true
+        type: string
+      make_release:
+        description: '同時建立 GitHub Release？'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      REPO_NAME: ${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: 檢查版本格式
+        run: |
+          V="${{ inputs.version }}"
+          if ! echo "$V" | grep -Eq '^[0-9]+(\.[0-9]+){1,2}$'; then
+            echo "版本格式唔啱，要用 9.5 或 9.5.1 呢種：$V"; exit 1
+          fi
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+          echo "ZIP_NAME=${REPO_NAME}-v${V}.zip" >> "$GITHUB_ENV"
+
+      - name: 清理（移除 .git、data/、.github）
+        run: |
+          rm -rf .git data .github
+          echo "打包內容："
+          ls -A
+
+      - name: 壓縮（資料夾名 = repo 名）
+        run: |
+          zip -r "$ZIP_NAME" . -x "*/.DS_Store" "*/.git/*"
+          ls -lh "$ZIP_NAME"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-zip-v${{ inputs.version }}
+          path: ${{ env.ZIP_NAME }}
+
+      - name: 建立 Release
+        if: ${{ inputs.make_release }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ inputs.version }}
+          name: ${{ inputs.version }}
+          files: ${{ env.ZIP_NAME }}
+          generate_release_notes: true
